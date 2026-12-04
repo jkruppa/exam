@@ -1,4 +1,4 @@
-\section{Aufgabe \hfill (10 Punkte)}
+\section{Aufgabe \hfill (12 Punkte)}
 
 \textit{Geben Sie grundsätzlich Formeln und Rechenweg zur Lösung der Teilaufgaben mit an!} \\[1Ex]
  
@@ -79,20 +79,21 @@ ggplot(plot_tbl, aes(time, rsp)) +
   geom_point() +
   theme_minimal() +
   ylim(0, 100) +
-  labs(x = "", y = expression(Bq/m^3)) +
+  labs(x = "", y = expression(Geigerzähler~"["*Bq/m^3*"]")) +
   scale_x_discrete(labels = c("7:00", mid_str, upper_str))
 @ 
 
 \vspace{-0.75cm}
 
 \begin{enumerate}
-\item Wie lange dauert es in Stunden bis \Sexpr{name} eine kritische Belastung von \Sexpr{crit_ra}$Bq/m^3$ in dem ungelüfteten Kellerraum erreicht hat? \textbf{(2 Punkte)}
+\item Wie lange dauert es in Stunden bis der Geigerzähler eine kritische Konzentration von \Sexpr{crit_ra}$Bq/m^3$ in dem ungelüfteten Kellerraum anzeigt? \textbf{(2 Punkte)}
+\item Wie lange dauert es in Stunden bis das Dosimeter am Körper von \Sexpr{name} eine \textit{akkumulierte} Belastung von \Sexpr{crit_ra}$Bq/m^3$ gemessen hat? \textbf{(2 Punkte)}
 \end{enumerate}
 
 Radon zerfällt mit einer Halbwertszeit von \Sexpr{radon_t}d zu Polonium. Polonium wiederum zerfällt mit einer Halbwertszeit von \Sexpr{polo_t}d zu Blei. Nur Radon und Polonium tragen zur radioaktiven Strahlenbelastung bei.
 
 \begin{enumerate}
-  \setcounter{enumi}{1}
+  \setcounter{enumi}{2}
 \item Wie lange dauert es in Stunden bis die kritische Radonbelastung von
   \Sexpr{crit_ra}$Bq/m^3$ auf unter \Sexpr{low_ra}$Bq/m^3$ gefallen ist?
   \textbf{(4 Punkte)}
@@ -116,7 +117,7 @@ Folgende Tabelle enthält die Informationen zur Zusammensetzung der normalen Umg
 \end{center}
 
 \begin{enumerate}
-   \setcounter{enumi}{2}
+   \setcounter{enumi}{3}
 \item Rechnen Sie die Volumenprozente (Vol-\%) der Umgebungsluft in die entsprechenden ppm-Werte um und ergänzen Sie die berechneten ppm-Werte in die Tabelle!  \textbf{(1 Punkt)}
 \end{enumerate}
 
@@ -129,7 +130,7 @@ Während \Sexpr{name} \Sexpr{pronom[7]} etwas pappiges Toastbrot mampfen kommt \
 Ein Mol eines beliebigen Gases hat bei normalen Umweltbedingungen ein Volumen von 22.4 Liter. % Ein Mol enthält $6 \cdot 10^{23}$ Teilchen.
 
 \begin{enumerate}
-  \setcounter{enumi}{3}
+  \setcounter{enumi}{4}
 \item Welche Masse an Ammoniak $2NH_3$ in Kilogramm $kg$ können Sie aus einem Kubikmeter $m^3$ Luft unter normalen Umweltbedingungen gewinnen? \textit{Beachten Sie die Reaktionsgleichung und gehen Sie von einem molaren Gewicht von Wasserstoff $H_2$ mit $2g/mol$ aus.}
   \textbf{(3 Punkte)}
 \end{enumerate}
