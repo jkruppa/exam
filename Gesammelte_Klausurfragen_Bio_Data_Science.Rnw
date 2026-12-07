@@ -730,6 +730,9 @@ Die Multiple Choice Aufgaben \textcolor{red}{unterliegen dem Zufall}. Die Reihen
 \Sexpr{knit_child(math_questions_vec[21])} 
 \clearpage
 % -----------------------------------------------------------------------
+\Sexpr{knit_child(math_questions_vec[22])} 
+\clearpage
+% -----------------------------------------------------------------------
 \part{Platzhalter}
 % -----------------------------------------------------------------------
 \Sexpr{knit_child(hausarbeit_vec[1])} 
