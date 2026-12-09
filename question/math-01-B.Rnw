@@ -51,16 +51,6 @@ attr_name_sec1_vec <- attr_lst[[name_sec[1]]]
 attr_name_sec2_vec <- attr_lst[[name_sec[2]]]
 attr_name_sec3_vec <- attr_lst[[name_sec[3]]]
 
-@
-
-\ifcollection
-\paragraph{Herodot – der Schimmel aus Ivenack}
-\fi
-
-Die Lerngruppe \textit{\Sexpr{lerngruppe}} bestehend aus \Sexpr{name}, \Sexpr{name_sec[1]}, \Sexpr{name_sec[2]} und \Sexpr{name_sec[3]} waren auf Exkursion in Brandenburg und haben dort Folgendes erarbeitet. Während der Besetzung Mecklenburgs durch die Franzosen kamen Napoleon die Geschichten des berühmten Apfelschimmels Herodot, ein Englisches Vollblut, aus Ivenack zu Gehör. Herodot lief zwar niemals Rennen, war aber eines der berühmtesten Pferde dieser Zeit. Napoleon selbst gab den Auftrag, diesen Schimmel durch die Armee nach Frankreich zu bringen. Der Legende nach sollen Arbeiter den Schimmel im hohlen Stamm einer 1000-jährigen Eiche aus Ivenack vor den Franzosen versteckt haben. Doch Herodot verriet sein Versteck durch lautes Wiehern, woraufhin die französische Armee den Schimmel beschlagnahmte und nach Frankreich führte\footnote{Die Quelle der Inspiration  für die Aufgabe war eine Fahrt an die Ostsee und folgender Artikel:
-  \href{https://www.wald-mv.de/landingpage/ivenacker-eichen/}{Entdecke das erste Nationale Naturmonument Deutschlands - Ivenacker Eichen und Hutewald}}. Jetzt wollen die vier herausfinden: \textit{"Konnten die Ivenacker den Apfelschimmel Herodot vor dem Zugriff von Napoleon in der 1000-jährigen Eiche verstecken?"} 
-
-<<>>=
 today <- as.Date(Sys.Date(), format='%d/%m/%y')
 birth <- c(1022, 1112, 1076, 1098, 1201) |> sample(1)
 age <- lubridate::year(today) - birth
@@ -75,24 +65,27 @@ crit_width <- c(10, 15, 20, 30, 25) %>% sample(1)
 hero_min <- c(152, 154, 156, 158) |> sample(1)
 hero_max <- c(173, 172, 175, 171) |> sample(1)
 fitting <- c("mit blutiger Nase", "sehr bequem mit Abstand") %>% sample(1)
-## napoleon
-nap_h <- c(166, 168, 170, 172) |> sample(1)
-nap_w <- c(80, 86, 91, 83) |> sample(1)
-nap_bmi <- (nap_w/(nap_h/100)^2) |> round(1)
-nap_min <- c(24, 25, 26, 27, 28) |> sample(1)
-nap_max <- c(31, 32, 33, 34, 35) |> sample(1)
+## stinker
+b0 <- sample(c(18000, 20000, 22000))
+b1 <- sample(c(1000, 1200, 1400))
+e0 <- sample(c(2000, 2200, 2100))
+s <- \(t) round(b0 + b1 * t + rnorm(1, 0, e0), -2)
+sval <- s(c(1, 3, 5, 7, 9, 11))
 @
 
-\vspace{1Ex}
+\ifcollection
+\paragraph{Herodot, der Schimmel aus Ivenack- Variante B}
+\fi
 
-Helfen Sie der Lerngruppe \textit{\Sexpr{lerngruppe}} bei der Beantwortung der Forschungsfrage! Es ist bekannt, dass die Eiche im Jahr 2022 einen Umfang von $\Sexpr{brust_umfang}m$ in Brusthöhe hatte.
+Die Lerngruppe \textit{\Sexpr{lerngruppe}} bestehend aus \Sexpr{name}, \Sexpr{name_sec[1]}, \Sexpr{name_sec[2]} und \Sexpr{name_sec[3]} waren auf Exkursion in Brandenburg und haben dort Folgendes erarbeitet. Während der Besetzung Mecklenburgs durch die Franzosen kamen Napoleon die Geschichten des berühmten Apfelschimmels Herodot, ein Englisches Vollblut, aus Ivenack zu Gehör. Herodot lief zwar niemals Rennen, war aber eines der berühmtesten Pferde dieser Zeit. Napoleon selbst gab den Auftrag, diesen Schimmel durch die Armee nach Frankreich zu bringen. Der Legende nach sollen Arbeiter den Schimmel im hohlen Stamm einer 1000-jährigen Eiche aus Ivenack vor den Franzosen versteckt haben. Doch Herodot verriet sein Versteck durch lautes Wiehern, woraufhin die französische Armee den Schimmel beschlagnahmte und nach Frankreich führte\footnote{Die Quelle der Inspiration  für die Aufgabe war eine Fahrt an die Ostsee und folgender Artikel:
+  \href{https://www.wald-mv.de/landingpage/ivenacker-eichen/}{Entdecke das erste Nationale Naturmonument Deutschlands - Ivenacker Eichen und Hutewald}}. Jetzt wollen die vier herausfinden: \textit{"Konnten die Ivenacker den Apfelschimmel Herodot vor dem Zugriff von Napoleon in der 1000-jährigen Eiche verstecken?"} Helfen Sie der Lerngruppe \textit{\Sexpr{lerngruppe}} bei der Beantwortung der Forschungsfrage! Es ist bekannt, dass die Eiche im Jahr 2022 einen Umfang von $\Sexpr{brust_umfang}m$ in Brusthöhe hatte.
 
 \begin{enumerate}
 \item Skizzieren Sie in einer Abbildung einen linearen Zusammenhang und einen exponentiellen Zusammenhang für das Wachstum der 1000-jährigen Eiche! \textbf{(1 Punkt)}
 \item Wie groß war der Durchmesser in $m$ der Eiche im Jahr $\Sexpr{year_stolen}$ als Herodot in der Eiche versteckt werden sollte? \textbf{(1 Punkt)}
 \begin{enumerate}
-\item Visualisieren Sie in einem Koordinatenkreuz den zeitlichen Zusammenhang $t$ vom Wachstum des Umfangs $U$! \textbf{(1 Punkt)}
-\item Erstellen Sie für die Lösung der Frage die lineare Gradengleichung für das Wachstum des Umfangs! \textbf{(1 Punkt)}
+\item Visualisieren Sie den Verlauf des Umfangs $U$ über die Zeit $t$ in einem Koordinatensystem! \textbf{(1 Punkt)}
+\item Stellen Sie zur Beantwortung der Frage die lineare Geradengleichung für das Wachstum des Umfangs auf! \textbf{(1 Punkt)}
 \end{enumerate}
 \end{enumerate}
 
@@ -104,16 +97,39 @@ Es wurde berichtet, dass sich Herodot in der 1000-jährigen Eiche um die eigene 
 \item Unter einer Dicke der Eichenwand von $\Sexpr{crit_width}cm$ bricht die Eiche zusammen. Beantworten Sie die Forschungsfrage! Begründen Sie Ihre Antwort! \textbf{(2 Punkte)} 
 \end{enumerate}
 
-Napoleon hatte eine Körpergröße von $\Sexpr{nap_h}$cm und einen BMI von $\Sexpr{nap_bmi}$kg/m$^2$ kurz bevor er auf Herodot vor der Schlacht von Waterloo (1815) aufsaß. Ein Reiter in der Schlacht trug inklusive Kleidung, Waffen und persönlichem Gepäck etwa $\Sexpr{nap_min}$ bis $\Sexpr{nap_max}$ Kilogramm am eigenen Körper. Die mittlere Widerristhöhe (das Stockmaß) eines Englischen Vollbluts reicht im ausgewachsenen Zustand meist von $\Sexpr{hero_min}$cm bis  $\Sexpr{hero_max}$cm.
+% -----------------------------------------------------------------------
+\ifcollection
+% -----------------------------------------------------------------------
+\begin{graybox}{Variante B}
+\enquote{Warum ist hier alles zugestinkert!}, ruft es aus dem Empire State Building. Tatsächlich sammelt sich immer mehr Pferdestinker in den Starßen von New York. Das \textit{Office for Horse Manure} hat folgende Tabelle für das Jahr 1894 angelegt.
+
+\begin{center}
+\begin{tabular}{l|l|l|l|l|l|l}
+Datum & Jan. 1894 & Mrz. 1894 & Mai 1894 & Jul. 1894 & Sep. 1894 & Nov. 1894 \strut\\
+\hline
+Stinker $[t]$ & $\Sexpr{sval[1]}$ & \Sexpr{sval[2]}& \Sexpr{sval[3]}& \Sexpr{sval[4]}& \Sexpr{sval[5]}& \Sexpr{sval[6]}\strut\\
+\end{tabular}
+\end{center}
 
 \begin{enumerate}
   \setcounter{enumi}{4}
-\item War das Aufsitzen von Napoleon auf Herodot unter Tierschutzgesichtspunkten zulässig? Lösen Sie die Aufgabe graphisch sowie numerisch unter der Nutzung der Funktion\footnote{Zusammenhang zwischen der Widerristhöhe sowie der Gewichtsbelastung: \href{https://www.tierschutz-tvt.de/alle-merkblaetter-und-stellungnahmen/}{Merkblatt Nr. 185 - "Reitergewicht": Beurteilung der Gewichtsbelastung von Pferden (Stand: 01.09.2019)}} Gewichtsbelastung $\sim$ Widerristhöhe! \textbf{(2 Punkte)}
+\item Wieviel Tonnen Pferdestinker akkummulieren sich über das Jahr 1894? \textit{Erstellen Sie hierzu zunächst die passende Gradengleichung!} \textbf{(2 Punkte)} 
+\item Jedes Jahr wird die doppelte Menge an Pferden benötigt um die Pferdestinker sowie die toten Pferde aus der Stadt zu schaffen. Beginnend mit 10000 Pferden, nach wie vielen Jahren ist die kritische Grenze von 1 Million Pferden erreicht? \textbf{(2 Punkte)}  
+\end{enumerate}
+\end{graybox}
+% -----------------------------------------------------------------------
+\else
+% -----------------------------------------------------------------------
+\enquote{Warum ist hier alles zugestinkert!}, ruft es aus dem Empire State Building.
+
 \begin{enumerate}
-\item Stellen Sie die Funktion des Zusammenhangs zwischen der Widerristhöhe in cm sowie der maximalen Gewichtsbelastung in kg \uline{graphisch} dar! \textbf{(1 Punkt)}
-\item Bestimmen Sie die maximale Gewichtsbelastung von Herodot! \textbf{(1 Punkt)}
+  \setcounter{enumi}{4}
+\item foo
 \end{enumerate}
-\end{enumerate}
+% -----------------------------------------------------------------------
+\fi
+% -----------------------------------------------------------------------
+
 
 
 <<>>=
