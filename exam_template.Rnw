@@ -428,9 +428,6 @@ sentence_func <- \(name, pronom, attr_vec){
 \Sexpr{knit_child(text_questions_vec[6])} 
 \clearpage
 % -----------------------------------------------------------------------
-\Sexpr{knit_child(text_questions_vec[7])} 
-\clearpage
-% -----------------------------------------------------------------------
 
 % -----------------------------------------------------------------------
 \end{document}
