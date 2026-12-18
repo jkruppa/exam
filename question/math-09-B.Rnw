@@ -51,7 +51,7 @@ attr_name_sec1_vec <- attr_lst[[name_sec[1]]]
 @
 
 \ifcollection
-\paragraph{Das Fermi Paradoxon}
+\paragraph{Abyss, Abgrund des Todes - Variante B}
 \fi
 
 <<>>=
@@ -78,5 +78,34 @@ Die beiden treffen folgende Annahmen. Eine außerirdische Zivilisation schickt $
 \item Bei einem vermutetet Alter der Erde von $\Sexpr{age_earth}$ Jahren, wie oft war dann eine Sonde einer außerirdischen Zivilisation schon zu Besuch? Korrigieren Sie Ihre Antwort mit dem Wissen, dass sich die Kontinentalplatten einmal alle $\Sexpr{age_plates}$ Jahre vollständig im Erdinneren umgewandelt haben! \textbf{(2 Punkte)}
 \end{enumerate}
 
+Das Fermi Paradoxon
+
+\href{https://de.wikipedia.org/wiki/Abyss_(Film)}{Abyss, Abgrund des Todes}
+
+% -----------------------------------------------------------------------
+\ifcollection
+% -----------------------------------------------------------------------
+\begin{graybox}{Variante B}
+Bei der 
+
+\begin{enumerate}
+  \setcounter{enumi}{5}
+\item Die G \textbf{(2 Punkte)}
+\end{enumerate}
+
+\end{graybox}
+% -----------------------------------------------------------------------
+\else
+% -----------------------------------------------------------------------
+Bei der 
+
+\begin{enumerate}
+  \setcounter{enumi}{5}
+\item Die Gr \textbf{(2 Punkte)}
+\end{enumerate}
+
+% -----------------------------------------------------------------------
+\fi
+% -----------------------------------------------------------------------
 
 
